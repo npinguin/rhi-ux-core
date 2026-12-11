@@ -53,7 +53,7 @@ Every domain visual belongs to exactly one family.
 Page-level storytelling and identity.
 
 - visual class: `hero_scene`
-- canonical master: 2400 x 800 px
+- canonical master: 2172 x 724 px (the existing machine-readable `src/visual-spec.json` is authoritative)
 - aspect ratio: 3:1
 - composition: quiet copy-safe area on the left; primary subject center-right/right
 - metadata: focal point and copy-safe area required
@@ -150,6 +150,12 @@ Hero entries additionally define:
 - `safe_left`
 - `safe_right`
 
+### Durable visual approval — owner direction 2026-12-11
+
+Record an approval once in the owning domain's existing visual manifest, as the asset's reviewed status, owner approval reference and immutable fingerprint of the reviewed bytes and visual identity (including applicable source/master and final dimensions, provenance, crop and focal/safe-area metadata). Keep TEST-only acceptance distinguishable from full native-master approval. Approval follows the reviewed asset and its allowed channel, not the software release version; do not copy it into a release-specific approval list or request a new owner sign-off merely because a software version changes.
+
+The existing domain source/package checks verify that the approved fingerprint, actual file hashes and required dimensions still match. Changed reviewed bytes, provenance, composition, dimensions, permitted channel or applicable visual conditions require new review before publication; an ordinary version bump does not. Existing exact software-release authorization, rendered user-journey/regression evidence, rights, native-master STABLE rules and other release gates remain in force. A TEST-only derived-master approval does not grant STABLE approval. This is a manifest ownership and validation rule, not a new workflow, approval register, runtime dependency or forced product repin.
+
 ## Required anti-drift invariants
 
 Domain CI must prove:
@@ -186,7 +192,7 @@ For each new or replaced visual:
 5. record quality, dimensions and provenance in the domain manifest;
 6. update the domain coverage matrix;
 7. run visual governance, coverage and package parity validation;
-8. perform visual review before release.
+8. perform visual review for the new or changed asset and persist the approved identity in its existing manifest. Reuse unchanged approvals in subsequent releases; qualify actual rendered UX separately.
 
 ## Frozen decisions
 
