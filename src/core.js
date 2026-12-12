@@ -1,6 +1,6 @@
-// RHI UX Core 1.6.7 — build-time presentation primitives only.
+// RHI UX Core 1.6.8 — build-time presentation primitives only.
 // No domain semantics or Home Assistant contract/entity knowledge belongs here.
-const RHI_UX_CORE_VERSION = "1.6.7";
+const RHI_UX_CORE_VERSION = "1.6.8";
 const RHI_UX_COMPANY_LOGO_SVG = "__RHI_UX_COMPANY_LOGO_INLINE__";
 
 function rhiUxEscape(value) {
@@ -33,23 +33,27 @@ function rhiUxTranslate(resources = {}, key = "", { locale = "en", params = {}, 
   return template.replace(/\{([a-zA-Z0-9_]+)\}/g, (_, name) => rhiUxEscape(rhiUxDisplay(params?.[name], "")));
 }
 
+function rhiUxHasNumericValue(value) {
+  return (typeof value === "number" || (typeof value === "string" && value.trim() !== "")) && Number.isFinite(Number(value));
+}
+
 function rhiUxFormatNumber(value, { locale = "en", maximumFractionDigits = 2, minimumFractionDigits = 0 } = {}) {
-  if (value === undefined || value === null || value === "" || !Number.isFinite(Number(value))) return "—";
+  if (!rhiUxHasNumericValue(value)) return "—";
   return new Intl.NumberFormat(locale, { maximumFractionDigits, minimumFractionDigits }).format(Number(value));
 }
 
 function rhiUxFormatCurrency(value, currency = "EUR", { locale = "en", maximumFractionDigits = 2 } = {}) {
-  if (value === undefined || value === null || value === "" || !Number.isFinite(Number(value))) return "—";
+  if (!rhiUxHasNumericValue(value)) return "—";
   return new Intl.NumberFormat(locale, { style:"currency", currency, maximumFractionDigits }).format(Number(value));
 }
 
 function rhiUxFormatPercent(value, { locale = "en", scale = 100, maximumFractionDigits = 1 } = {}) {
-  if (value === undefined || value === null || value === "" || !Number.isFinite(Number(value))) return "—";
+  if (!rhiUxHasNumericValue(value)) return "—";
   return new Intl.NumberFormat(locale, { style:"percent", maximumFractionDigits }).format(Number(value) / Number(scale || 100));
 }
 
 function rhiUxFormatDateTime(value, { locale = "en", dateStyle = "medium", timeStyle = "short" } = {}) {
-  if (value === undefined || value === null || value === "") return "—";
+  if (!(value instanceof Date) && typeof value !== "number" && (typeof value !== "string" || !value.trim())) return "—";
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return "—";
   return new Intl.DateTimeFormat(locale, { dateStyle, timeStyle }).format(date);
@@ -127,6 +131,7 @@ function rhiUxContextBar({ label = "View", controls = [], controlsId = "" } = {}
     const cls = `rhiUxContextControl${control.active || control.pressed ? " active" : ""}`;
     return `<button type="button" class="${cls}" ${attrs.join(" ")}>${rhiUxEscape(control.label || control.value || `Option ${index+1}`)}</button>`;
   }).join("");
+  if (!body) return "";
   const idAttr = controlsId ? ` aria-controls="${rhiUxEscape(controlsId)}"` : "";
   return `<section class="rhiUxContextBar" aria-label="${rhiUxEscape(label || "View controls")}"${idAttr}>${labelled}<div class="rhiUxContextControls">${body}</div></section>`;
 }
