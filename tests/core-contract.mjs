@@ -76,6 +76,8 @@ const accessContext=context.rhiUxContextBar({controls:[
 ]});
 if(accessContext.includes("Hidden")) throw new Error("hidden context control leaked");
 if(!accessContext.includes("disabled") || !accessContext.includes("Configuration access required")) throw new Error("context access reason missing");
+if(context.rhiUxContextBar({label:"Private",controls:[{label:"Hidden",visible:false}]})!=="") throw new Error("all-hidden context collection leaked");
+if(context.rhiUxQuickActionBar({label:"Private",actions:[{label:"Hidden",visible:false}]})!=="") throw new Error("all-hidden action collection leaked");
 console.log("PASS access-aware context grammar");
 
 
@@ -134,6 +136,21 @@ const interpolationResources={en:{"hello":"Hello {name}"},nl:{"hello":"Hallo {na
 if(context.rhiUxTranslate(interpolationResources,"hello",{locale:"en",params:{name:"<Admin>"}})!=="Hello &lt;Admin&gt;") throw new Error("translation interpolation must be HTML-safe");
 if(context.rhiUxFormatNumber(null,{locale:"nl-BE"})!=="—") throw new Error("locale formatter must preserve missing");
 if(context.rhiUxFormatNumber(0,{locale:"nl-BE"})==="—") throw new Error("locale formatter must preserve zero");
+for (const locale of ["en-US","nl-BE","fr-BE"]) {
+  const numeric=1234.5;
+  if(context.rhiUxFormatNumber("1234.5",{locale})!==new Intl.NumberFormat(locale,{maximumFractionDigits:2,minimumFractionDigits:0}).format(numeric)) throw new Error("number locale drift "+locale);
+  if(context.rhiUxFormatCurrency(numeric,"EUR",{locale})!==new Intl.NumberFormat(locale,{style:"currency",currency:"EUR",maximumFractionDigits:2}).format(numeric)) throw new Error("currency locale drift "+locale);
+  if(context.rhiUxFormatPercent(12.5,{locale})!==new Intl.NumberFormat(locale,{style:"percent",maximumFractionDigits:1}).format(.125)) throw new Error("percentage locale drift "+locale);
+  const stamp="2026-12-12T12:34:56Z";
+  if(context.rhiUxFormatDateTime(stamp,{locale})!==new Intl.DateTimeFormat(locale,{dateStyle:"medium",timeStyle:"short"}).format(new Date(stamp))) throw new Error("date/time locale drift "+locale);
+  for(const missing of [null,undefined,"","  ",false,true,[],{},NaN,Infinity,"not a number"]){
+    for(const result of [context.rhiUxFormatNumber(missing,{locale}),context.rhiUxFormatCurrency(missing,"EUR",{locale}),context.rhiUxFormatPercent(missing,{locale})]) if(result!=="—") throw new Error("missing must remain missing "+locale);
+  }
+  for(const missing of [null,undefined,""," ",false,[],{},"invalid date"]) if(context.rhiUxFormatDateTime(missing,{locale})!=="—") throw new Error("missing date must remain missing");
+  if(context.rhiUxFormatPercent(0,{locale})==="—"||context.rhiUxFormatCurrency("0","EUR",{locale})==="—") throw new Error("measured zero must remain visible");
+}
+if(context.rhiUxTranslate({...resources,"nl-be":{"action.save":"Bewaar"}},"action.save",{locale:"nl-BE"})!=="Bewaar") throw new Error("exact locale must precede base");
+if(context.rhiUxTranslate(resources,"action.save",{locale:"zz-ZZ"})!=="Save") throw new Error("unknown locale must fall back to English");
 console.log("PASS shared EN/NL/FR localization and locale formatting foundation");
 
 const page=context.rhiUxPageTemplate({hero:"<h1>Hero</h1>",status:"<div>Status</div>",content:"<p>Body</p>"});
