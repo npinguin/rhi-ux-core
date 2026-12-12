@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "product": "rhi-ux-core",
-  "version": "1.6.7",
+  "version": "1.6.8",
   "runtime_dependency": false,
   "artifacts": {
-    "rhi-ux-core.js": "6de9e30ff1bf3d9b45d4f3472e3873a8506952e7c516f0b2b64aabaa77c23531",
-    "rhi-ux-core.css": "4f2a90bae495d2cc31f058b4472f7f416c8cab772e4106e246775f7e146f18a3",
+    "rhi-ux-core.js": "02429a6cf9dbc23ebb369ae90035452fe615ac59529bcbeed7f91286333c62ca",
+    "rhi-ux-core.css": "742348252877963e82702cc5b66fec3911e58d8b142d021918425a1c07e75481",
     "assets/branding/company-logo.svg": "264f0d86798a2a53e30b8beb5cae366e4b0916adbb3716b3deb23b5ddbed053d"
   }
 }
