@@ -78,6 +78,12 @@ Core owns presentation mechanics only. It never owns Energy or Mobility facts, p
 
 The common flow is **Insight → Attention → Action → Settings → History & Insights**. These are user tasks, not mandatory separate pages, steps or a wizard. An action belongs with its status and object. The normal user does not need to understand Home Assistant or RHI contract mechanics.
 
+### User-first configuration and object lifecycle
+
+Follow the canonical [user-first design, logical domain model and native HA rule](https://github.com/npinguin/robotix-home-intelligence/blob/main/standards/RHI_DOMAIN_STRUCTURAL_RUNTIME_RULE.md#user-first-design-one-logical-domain-model-native-ha-first). UX is designed from user tasks, not by rendering the backend schema or native integration inventory. The optional card and native HA management share the owning domain's model and operations.
+
+For applicable object-management journeys, use the same compact collection → Create/Update object editor pattern across Core, Basic and Premium. Show existing objects and applicable lifecycle actions in the collection; keep properties and relationship selection inside the editor, with progressive disclosure, consistent group/member toggles, all/none, explicit supported dynamic membership, Save/Cancel and confirmed backend readback. Do not create separate settings pages for selectors unless a distinct user task warrants them. Notifications' named Rules list and Rule editor (Events, Persons, Channels) is the reference interaction, not a generic domain schema. Finance, Planning and Foundation retain their own objects, native authorities and applicable lifecycle restrictions. Reuse existing Core presentation primitives first; extract only proven common presentation gaps, never a shared business engine or configuration store.
+
 ### Information and navigation structure
 
 - Use the same qualified semantic hierarchy: household → domain → asset group → asset → source, omitting unnecessary levels. Home combines domains; standalone Notifications, Finance and Planning present a different perspective on the same domains, not a new taxonomy. Foundation remains headless.
