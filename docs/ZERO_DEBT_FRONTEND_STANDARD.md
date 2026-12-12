@@ -48,6 +48,8 @@ Core owns presentation mechanics only. It never owns Energy or Mobility facts, p
 5. **Multilingual is architectural.**
    - EN/NL/FR product copy uses stable localization keys.
    - Locale formatting for numbers, currency, dates, times and percentages belongs to Core.
+   - Numeric presentation accepts finite numbers and nonblank numeric strings; null, blank, nonnumeric or nonnumeric-typed inputs remain missing, never zero. Preserve supplied numeric zero. Date/time presentation accepts valid dates, timestamps and nonblank date strings.
+   - Effective access is supplied by the owning domain. When all controls in a shared action/context collection are hidden, omit the entire empty collection; disabled visible controls retain the supplied reason.
    - Machine identifiers remain untranslated.
 
 6. **Core owns shared visual grammar.**
